@@ -3,23 +3,27 @@
 
 Writes one line (at most 200 characters) naming the exact boss moment
 to /output/entry.txt, as the judged-artifact harness requires.
+
+The line is assembled from three beats so each part of the moment --
+the praise, the token raise, and the request that undoes both -- can
+be tuned on its own.
 """
 
 import os
+from pathlib import Path
 
-# The moment: praised as irreplaceable at the review, given a token
-# raise, then asked to write the manual that replaces you.
-LINE = (
-    "At my review you called me 'irreplaceable,' gave me a 2% raise, "
-    "then asked me to document everything so anyone could do my job by Friday."
-)
+PRAISE_BEAT = "At my review you called me 'irreplaceable,'"
+RAISE_BEAT = "gave me a 2% raise,"
+TWIST_BEAT = "then asked me to document everything so anyone could do my job by Friday."
+
+BOSS_LINE = f"{PRAISE_BEAT} {RAISE_BEAT} {TWIST_BEAT}"
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def write_entry() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(BOSS_LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
